@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+!.env.prod.example
+.openidea
+*.pem
+*.key
+data
+logs
+**/node_modules
+**/target
+**/dist
