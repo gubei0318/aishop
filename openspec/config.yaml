@@ -1,0 +1,48 @@
+version: 1
+project: aishop
+display_name: "AI小铺 - AI工具与上网服务一站式数字商品自动发货平台"
+language: zh-CN
+prototype_reference: "https://aishopx.cn/"
+
+paths:
+  specs_dir: openspec/specs
+  changes_dir: openspec/changes
+  archive_dir: openspec/changes/archive
+  docs_dir: doc
+
+normative_keywords:
+  - MUST
+  - SHALL
+  - SHOULD
+  - MAY
+
+required_change_artifacts:
+  - .openspec.yaml
+  - proposal.md
+  - design.md
+  - tasks.md
+  - specs/
+
+workflow:
+  stages:
+    - propose
+    - spec_and_design
+    - task_breakdown
+    - review_and_approve
+    - apply
+    - verify
+    - archive
+  gates:
+    require_approved_change_before_code: true
+    require_tests_matching_scenarios: true
+    require_doc_sync_on_archive: true
+    forbid_secrets_in_repo: true
+
+domains:
+  - storefront-catalog
+  - product-detail
+  - checkout-payment-delivery
+  - order-lookup-auth
+  - task-hall
+  - admin-rbac-ops
+  - security-boundaries

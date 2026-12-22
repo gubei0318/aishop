@@ -1,0 +1,36 @@
+/* AI小铺 管理后台统一视觉主题（与前台浅色绯红商城严格保持一致） */
+.aishop-admin-theme {
+  --el-color-primary: #D9001B;
+  --el-color-primary-light-3: #E64D60;
+  --el-color-primary-light-5: #EC808D;
+  --el-color-primary-light-7: #F4B3BB;
+  --el-color-primary-light-8: #F8CCD1;
+  --el-color-primary-light-9: #FFF1F2;
+  --el-color-primary-dark-2: #B00016;
+  --el-border-radius-base: 8px;
+  --el-border-color-light: #E5E7EB;
+  --el-bg-color-page: #F7F8FA;
+  --el-text-color-primary: #111827;
+  --el-text-color-regular: #4B5563;
+  --el-text-color-secondary: #9CA3AF;
+  font-family: var(--font-sans);
+}
+
+.aishop-admin-theme .el-card {
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+}
+
+.aishop-admin-theme .el-card__header {
+  font-weight: 700;
+  color: #111827;
+  border-bottom: 1px solid #F3F4F6;
+  padding: 14px 18px;
+}
+
+.aishop-admin-theme .el-table th.el-table__cell {
+  background: #F9FAFB;
+  color: #374151;
+  font-weight: 600;
+}

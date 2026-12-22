@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:mysql}:${DB_PORT:3306}/${DB_NAME:aishop}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: ${DB_USER:aishop}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+knife4j:
+  enable: false
+  production: true
+
+aishop:
+  cache:
+    type: redis
+  pay:
+    mock-enabled: false
+    provider: ${AISHOP_PAY_PROVIDER:shujie}
+    shujie:
+      gateway-url: ${SHUJIEPAY_GATEWAY_URL:https://www.shujiepay.com}
+      pid: ${SHUJIEPAY_PID:}
+      private-key: ${SHUJIEPAY_PRIVATE_KEY:}
+      platform-public-key: ${SHUJIEPAY_PLATFORM_PUBLIC_KEY:}
+      notify-url: ${SHUJIEPAY_NOTIFY_URL:}
+      return-url: ${SHUJIEPAY_RETURN_URL:}
+      pay-type: ${SHUJIEPAY_PAY_TYPE:alipay}
+      method: web
+      device: pc
+    wxpay:
+      mch-id: ${WXPAY_MCH_ID:}
+      app-id: ${WXPAY_APP_ID:}
+      api-v3-key: ${WXPAY_API_V3_KEY:}
+      mch-serial-no: ${WXPAY_MCH_SERIAL_NO:}
+      private-key-path: ${WXPAY_PRIVATE_KEY_PATH:}
+      notify-url: ${WXPAY_NOTIFY_URL:}
+  security:
+    member-jwt-secret: ${MEMBER_JWT_SECRET}
+    admin-jwt-secret: ${ADMIN_JWT_SECRET}
+    card-encrypt-key: ${CARD_ENCRYPT_KEY}

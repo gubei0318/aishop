@@ -1,0 +1,73 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: aishop-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 8MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+aishop:
+  storage:
+    local-root: ${STORAGE_LOCAL_ROOT:./data/uploads}
+    public-prefix: ${STORAGE_PUBLIC_PREFIX:/api/v1/public/assets}
+  cache:
+    type: redis
+  pay:
+    provider: ${AISHOP_PAY_PROVIDER:shujie}
+    shujie:
+      gateway-url: ${SHUJIEPAY_GATEWAY_URL:https://www.shujiepay.com}
+      pid: ${SHUJIEPAY_PID:}
+      private-key: ${SHUJIEPAY_PRIVATE_KEY:}
+      platform-public-key: ${SHUJIEPAY_PLATFORM_PUBLIC_KEY:}
+      notify-url: ${SHUJIEPAY_NOTIFY_URL:http://localhost:8080/api/v1/pay/shujie/notify}
+      return-url: ${SHUJIEPAY_RETURN_URL:}
+      pay-type: ${SHUJIEPAY_PAY_TYPE:alipay}
+      method: ${SHUJIEPAY_METHOD:web}
+      device: ${SHUJIEPAY_DEVICE:pc}
+      timeout-seconds: ${SHUJIEPAY_TIMEOUT_SECONDS:15}
+  security:
+    member-jwt-expire-seconds: ${MEMBER_JWT_EXPIRE_SECONDS:86400}
+    admin-jwt-expire-seconds: ${ADMIN_JWT_EXPIRE_SECONDS:43200}
+    card-encrypt-key-version: ${CARD_ENCRYPT_KEY_VERSION:v1}
+  order:
+    expire-minutes: 15
+    expire-scan-delay-ms: 60000

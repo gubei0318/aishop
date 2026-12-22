@@ -1,0 +1,32 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  datasource:
+    url: jdbc:h2:mem:aishop_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+      encoding: UTF-8
+
+aishop:
+  cache:
+    type: memory
+  pay:
+    mock-enabled: true
+  order:
+    expire-scan-delay-ms: 3600000
+  security:
+    member-jwt-secret: test-only-member-jwt-secret-key-min-32-bytes-placeholder
+    admin-jwt-secret: test-only-admin-jwt-secret-key-min-32-bytes-placeholder
+    card-encrypt-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+  dev:
+    admin-password: Admin@123456
+    operator-password: Ops@123456
+    demo-member-password: Demo@123456

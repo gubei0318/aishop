@@ -1,0 +1,42 @@
+:root {
+  --bg-canvas: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-task-hall: #FBF7F0;
+  --bg-auth-blush: linear-gradient(135deg, #FFF1F3 0%, #FFE4E9 100%);
+
+  --color-primary: #D9001B;
+  --color-primary-hover: #E11D48;
+  --color-primary-soft: #FFF1F2;
+
+  --color-success: #16A34A;
+  --color-success-soft: #ECFDF5;
+  --color-info: #2563EB;
+  --color-info-soft: #EFF6FF;
+  --color-warn: #EA580C;
+  --color-warn-soft: #FFF7ED;
+
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+  --border-subtle: #E5E7EB;
+
+  --radius-card: 16px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 2px 10px rgba(17, 24, 39, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(17, 24, 39, 0.09);
+  --card-height-desktop: 356px;
+  --grid-gap: 18px;
+  --font-sans: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+/* Prevent page scrolling underneath native modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(17, 24, 39, 0.5);
+  backdrop-filter: blur(2px);
+}

@@ -1,0 +1,25 @@
+id: 0001-bootstrap-aishop-mvp
+title: "初始化 AI小铺 MVP 全栈数字商品自动发货平台"
+status: implemented
+created: 2026-12-22
+owner: "product-engineering"
+prototype_reference: "https://aishopx.cn/"
+code_changes_allowed: true
+impacted_specs:
+  - storefront-catalog
+  - product-detail
+  - checkout-payment-delivery
+  - order-lookup-auth
+  - task-hall
+  - admin-rbac-ops
+  - security-boundaries
+related_docs:
+  - doc/1.开发环境搭建.md
+  - doc/2.开发流程说明.md
+  - doc/3.AI 编程.md
+  - doc/4.数据库脚本设计.md
+  - doc/5.API 接口设计.md
+  - doc/6.UI 前端开发.md
+  - doc/7.前后端开发.md
+  - doc/8.测试项目.md
+  - doc/9.部署上线.md
